@@ -136,7 +136,7 @@ export default function Hero() {
   };
 
   return (
-    <section ref={sectionRef} id="top" aria-labelledby="hero-title" className="relative h-[100svh] min-h-[640px] overflow-hidden bg-obsidian">
+    <section ref={sectionRef} id="top" aria-labelledby="hero-title" className="relative min-h-[max(100svh,640px)] overflow-hidden bg-obsidian">
       <motion.div style={{ y: mediaY }} className="absolute inset-0 -top-[2%] h-[106%]">
         {/* Cinematic architecture photograph — always the base layer */}
         <div className="absolute inset-0 overflow-hidden">
@@ -172,7 +172,7 @@ export default function Hero() {
 
       <div className="pointer-events-none absolute inset-x-0 top-20 hairline opacity-40" />
 
-      <motion.div style={{ y: contentY, opacity: fade }} className="container-luxe relative flex h-full flex-col justify-end pb-[clamp(5.5rem,13vh,9rem)]">
+      <motion.div style={{ y: contentY, opacity: fade }} className="container-luxe relative flex min-h-[max(100svh,640px)] flex-col justify-end pb-[clamp(5.5rem,13vh,9rem)] pt-[7.5rem]">
         <motion.p
           className="eyebrow"
           initial={{ opacity: 0 }}

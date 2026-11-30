@@ -57,7 +57,9 @@ export function scrollToId(id: string, { immediate = false }: { immediate?: bool
   const el = document.getElementById(id);
   if (!el) return false;
   if (lenis) {
-    lenis.scrollTo(el, { offset: -HEADER_OFFSET, immediate, duration: 1.4 });
+    // Pass a pixel value: Lenis would otherwise add the element's CSS scroll-margin-top on top of HEADER_OFFSET
+    const top = el.getBoundingClientRect().top + lenis.animatedScroll - HEADER_OFFSET;
+    lenis.scrollTo(top, { immediate, duration: 1.4 });
   } else {
     const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
     window.scrollTo({ top, behavior: immediate || prefersReducedMotion() ? "auto" : "smooth" });

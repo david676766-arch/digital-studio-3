@@ -55,7 +55,7 @@ export default function Contact() {
               <a
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="contact-card group relative flex h-full flex-col overflow-hidden border border-ivory/10 bg-obsidian/60 p-7 transition-colors duration-500 hover:border-gold/70 md:p-8"
+                className="contact-card group relative flex h-full flex-col overflow-hidden border border-ivory/10 bg-obsidian/60 p-7 transition-colors duration-500 hover:border-gold/70 md:p-6 lg:p-8"
               >
                 <span aria-hidden className="contact-card-glow" />
                 <span className="relative flex items-center justify-between">
@@ -64,8 +64,17 @@ export default function Contact() {
                   </span>
                   <span className="text-[0.6rem] uppercase tracking-[0.3em] text-ivory/45">{label}</span>
                 </span>
-                <span className="relative mt-10 break-all text-[clamp(1.15rem,1.7vw,1.45rem)] text-ivory transition-colors duration-500 group-hover:text-gold-light">
-                  {value}
+                <span className="relative mt-10 break-words text-[clamp(1.15rem,1.7vw,1.45rem)] text-ivory transition-colors duration-500 group-hover:text-gold-light">
+                  {/* Allow a clean line break after "@" in narrow cards instead of splitting mid-word */}
+                  {value.includes("@") && !value.startsWith("@") ? (
+                    <>
+                      {value.slice(0, value.indexOf("@") + 1)}
+                      <wbr />
+                      {value.slice(value.indexOf("@") + 1)}
+                    </>
+                  ) : (
+                    value
+                  )}
                 </span>
                 <span className="relative mt-6 inline-flex items-center gap-3 text-[0.68rem] uppercase tracking-[0.24em] text-gold">
                   {action}
