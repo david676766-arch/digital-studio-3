@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { preconnect } from "react-dom";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { LOCALES, isLocale } from "@/i18n/config";
@@ -66,7 +65,6 @@ export const viewport: Viewport = {
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  preconnect("https://images.unsplash.com");
 
   return (
     <html lang={locale} className={`${cormorant.variable} ${manrope.variable}`}>

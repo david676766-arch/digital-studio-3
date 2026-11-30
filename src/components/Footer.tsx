@@ -2,14 +2,13 @@
 
 import { useLanguage } from "@/i18n/LanguageProvider";
 import Link from "next/link";
-import { NAV_SECTIONS, SERVICE_IDS, SERVICE_SLUGS, photos, site } from "@/config/site";
+import { NAV_SECTIONS, SERVICE_IDS, SERVICE_SLUGS, site } from "@/config/site";
 import { Wordmark } from "./Header";
 import { LanguageSwitcher, MailIcon, Magnetic, PhoneIcon, SectionLink, TelegramIcon } from "./ui";
 
 export default function Footer() {
   const { t, href } = useLanguage();
   const year = new Date().getFullYear();
-  const credits = Array.from(new Map(Object.values(photos).map((p) => [p.page, p])).values());
   const c = site.contacts;
 
   const contacts = [
@@ -110,15 +109,11 @@ export default function Footer() {
             {t.footer.credits}
           </summary>
           <p className="mt-4 max-w-3xl leading-relaxed">{t.footer.creditsIntro}</p>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-            {credits.map((cr) => (
-              <li key={cr.page}>
-                <a href={cr.page} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-ivory/80">
-                  {cr.author}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-3">
+            <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" className="link-underline hover:text-ivory/80">
+              Unsplash License
+            </a>
+          </p>
         </details>
 
         <div className="flex flex-col gap-4 border-t border-ivory/10 py-8 text-[0.72rem] text-ivory/40 md:flex-row md:items-center md:justify-between">

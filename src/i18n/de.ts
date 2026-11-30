@@ -141,6 +141,19 @@ const de: Dictionary = {
       },
     },
   },
+  spaces: {
+    eyebrow: "Räume & Atmosphäre",
+    title: "Räume, die",
+    titleEmphasis: "den Ton angeben.",
+    intro: "Die Marken, mit denen wir arbeiten, sind an besonderen Orten zu Hause — Residenzen, Hotels, Galerien und Studios. Wir fangen diese Atmosphäre ein und tragen sie in jedes Pixel, jedes Bild und jede Kampagne.",
+    items: {
+      facade: { title: "Moderne Residenz", meta: "Architektur · Nacht", alt: "Zeitgenössische Residenz mit dunkler Fassade in warmem Abendlicht" },
+      living: { title: "Privater Wohnraum", meta: "Interieur · Residenz", alt: "Wohnraum mit doppelter Raumhöhe, hohen Fenstern und weichem Abendlicht" },
+      pool: { title: "Resort zur blauen Stunde", meta: "Hospitality · Abend", alt: "Pool eines Luxusresorts, in dem sich die beleuchtete Villa zur blauen Stunde spiegelt" },
+      suite: { title: "Signature-Suite", meta: "Interieur · Hotel", alt: "Hotelsuite mit skulpturalem Bett, dunklen Wänden und Messingleuchten" },
+      arches: { title: "Galerie des Lichts", meta: "Architektur · Galerie", alt: "Weiße Gewölbebögen und Stufen bilden einen lichtdurchfluteten Gang" },
+    },
+  },
   about: {
     eyebrow: "Über das Studio",
     title: "Design mit Haltung.",
@@ -164,7 +177,7 @@ const de: Dictionary = {
         text: "Offen und in enger Zusammenarbeit: klarer Umfang, ehrliche Zeitpläne, regelmäßige Abstimmungen und direkter Kontakt zu den Menschen, die die Arbeit machen.",
       },
     ],
-    imageAlt: "Ein ruhiger, minimalistischer Innenraum mit Tisch und Stühlen",
+    imageAlt: "Lichtdurchflutetes Loft-Studio mit Betondecke, Glaswänden und gemeinsamem Arbeitstisch",
   },
   process: {
     eyebrow: "Arbeitsprozess",
@@ -313,10 +326,10 @@ const de: Dictionary = {
   media: {
     imageUnavailable: "Bild nicht verfügbar",
     alts: {
-      serviceWeb: "Laptop auf einem Schreibtisch mit Website-Code auf dem Bildschirm",
-      serviceVideo: "Videoschnitt-Software mit Timeline auf einem Computerbildschirm",
-      serviceAds: "Beleuchtete digitale Werbetafeln an einer belebten Straße bei Nacht",
-      serviceBrand: "Notizbuch mit Skizzen für Logo und Markenidentität",
+      serviceWeb: "Dunkler, minimalistischer Designstudio-Arbeitsplatz mit zwei Bildschirmen und warmer Schreibtischlampe",
+      serviceVideo: "Kameramann mit professioneller Kinokamera im blauen Studiolicht",
+      serviceAds: "Analytics-Dashboard einer Kampagne mit Leistungsdiagrammen auf dunklem Bildschirm",
+      serviceBrand: "Tablet mit Buchstabenskizze neben einem gedruckten Brandbook und Kopfhörern",
     },
   },
   notFound: {

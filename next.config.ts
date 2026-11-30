@@ -11,7 +11,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+    // All photography is stored locally in src/assets/images and optimised by Next.js.
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 82],
+    minimumCacheTTL: 2678400,
   },
   async redirects() {
     return [

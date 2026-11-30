@@ -138,16 +138,24 @@ export default function Hero() {
   return (
     <section ref={sectionRef} id="top" aria-labelledby="hero-title" className="relative h-[100svh] min-h-[640px] overflow-hidden bg-obsidian">
       <motion.div style={{ y: mediaY }} className="absolute inset-0 -top-[2%] h-[106%]">
-        {mode === "silk" && <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />}
+        {/* Cinematic architecture photograph — always the base layer */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="animate-kenburns absolute inset-0">
+            <Photo photo="heroArchitecture" alt="" sizes="100vw" priority position="50% 62%" className="saturate-[0.92]" />
+          </div>
+        </div>
+        {/* Navy colour grade */}
+        <div className="absolute inset-0 bg-[radial-gradient(120%_85%_at_70%_30%,rgba(11,19,36,0.05)_0%,rgba(7,11,20,0.55)_60%,rgba(7,11,20,0.9)_100%)]" />
+        {/* Golden silk (or the looping video) is blended over the photograph as light */}
+        {mode === "silk" && <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full opacity-[0.5] mix-blend-screen" />}
         {mode === "video" && (
           <video
             ref={videoRef}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover opacity-[0.45] mix-blend-screen"
             muted
             loop
             playsInline
             preload="metadata"
-            poster={heroVideo.poster}
             aria-hidden
             onError={() => setMode("photo")}
             onPlay={() => setPlaying(true)}
@@ -158,15 +166,8 @@ export default function Hero() {
             ))}
           </video>
         )}
-        {mode === "photo" && (
-          <div className="absolute inset-0 overflow-hidden">
-            <div className="animate-kenburns absolute inset-0">
-              <Photo photo="heroFallback" alt="" sizes="100vw" priority />
-            </div>
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-b from-obsidian/55 via-transparent to-obsidian" />
-        <div className="absolute inset-0 bg-gradient-to-r from-obsidian/75 via-obsidian/15 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-obsidian/60 via-transparent to-obsidian" />
+        <div className="absolute inset-0 bg-gradient-to-r from-obsidian/80 via-obsidian/25 to-transparent" />
       </motion.div>
 
       <div className="pointer-events-none absolute inset-x-0 top-20 hairline opacity-40" />

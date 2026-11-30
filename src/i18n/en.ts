@@ -139,6 +139,19 @@ const en = {
       },
     },
   },
+  spaces: {
+    eyebrow: "Spaces & atmosphere",
+    title: "Environments that",
+    titleEmphasis: "set the tone.",
+    intro: "The brands we work with live in remarkable places — residences, hotels, galleries and studios. We capture that atmosphere and carry it into every pixel, frame and campaign.",
+    items: {
+      facade: { title: "Modern residence", meta: "Architecture · Night", alt: "Contemporary dark-clad residence lit warmly at dusk" },
+      living: { title: "Private living", meta: "Interior · Residence", alt: "Double-height living room with tall windows and soft evening light" },
+      pool: { title: "Resort at blue hour", meta: "Hospitality · Evening", alt: "Luxury resort pool reflecting the illuminated villa at blue hour" },
+      suite: { title: "Signature suite", meta: "Interior · Hotel", alt: "Hotel suite with a sculpted bed, dark walls and brass lighting" },
+      arches: { title: "Gallery of light", meta: "Architecture · Gallery", alt: "White vaulted arches and steps forming a luminous corridor" },
+    },
+  },
   about: {
     eyebrow: "About the studio",
     title: "Design with intent.",
@@ -162,7 +175,7 @@ const en = {
         text: "Openly and in close collaboration: a clear scope, honest timelines, regular check-ins and direct communication with the people doing the work.",
       },
     ],
-    imageAlt: "A calm, minimalist interior with a table and chairs",
+    imageAlt: "Light-filled loft studio with concrete ceiling, glass walls and a shared work table",
   },
   process: {
     eyebrow: "Work process",
@@ -311,10 +324,10 @@ const en = {
   media: {
     imageUnavailable: "Image unavailable",
     alts: {
-      serviceWeb: "Laptop on a desk showing website code",
-      serviceVideo: "Video editing software with a timeline on a computer screen",
-      serviceAds: "Illuminated digital billboards on a busy city street at night",
-      serviceBrand: "Notebook with logo and brand identity sketches",
+      serviceWeb: "Dark, minimal design studio desk with two screens and a warm desk lamp",
+      serviceVideo: "Cinematographer operating a professional cinema camera in blue studio light",
+      serviceAds: "Campaign analytics dashboard with performance charts on a dark screen",
+      serviceBrand: "Tablet showing a letterform sketch beside a printed brand book and headphones",
     },
   },
   notFound: {

@@ -68,11 +68,13 @@ function Lines({ n, color, widths = [100, 92, 76, 60] }: { n: number; color: str
   );
 }
 
-function Shot({ project, which, position = "center", className = "" }: { project: ConceptProject; which: "hero" | "second"; position?: string; className?: string }) {
+type ShotKey = "hero" | "second" | "third" | "fourth";
+
+function Shot({ project, which, position = "center", className = "" }: { project: ConceptProject; which: ShotKey; position?: string; className?: string }) {
   return (
-    <div className={`relative overflow-hidden ${className}`} style={{ background: project.theme.surface }}>
+    <div className={`overflow-hidden ${className.includes("absolute") ? "" : "relative"} ${className}`} style={{ background: project.theme.surface }}>
       <div className="absolute inset-0" style={{ objectPosition: position }}>
-        <Photo photo={which === "hero" ? project.hero : project.second} alt="" sizes="(min-width: 1024px) 40vw, 70vw" className="[object-position:inherit]" />
+        <Photo photo={project[which]} alt="" sizes="(min-width: 1024px) 40vw, 70vw" className="[object-position:inherit]" />
       </div>
     </div>
   );
@@ -115,14 +117,14 @@ export function DesktopScreen({ project, view = "home" }: ScreenProps) {
             </div>
           </div>
           <div className="grid grid-cols-3" style={{ gap: "1.4cqw", padding: "3cqw 4cqw", height: "34cqw" }}>
-            <Shot project={project} which="hero" position="30% 50%" className="h-full" />
+            <Shot project={project} which="third" position="30% 50%" className="h-full" />
             <div className="flex flex-col justify-end" style={{ background: th.surface, padding: "2cqw" }}>
               <span style={{ ...cq(1.8), fontFamily: head }}>{th.brand}</span>
               <div style={{ ...cq(1), marginTop: "1cqw" }}>
                 <Lines n={3} color={th.fg} />
               </div>
             </div>
-            <Shot project={project} which="second" position="70% 40%" className="h-full" />
+            <Shot project={project} which="fourth" position="70% 40%" className="h-full" />
           </div>
           <div className="flex items-center justify-between" style={{ height: "8cqw", padding: "0 4cqw", ...cq(0.9), color: th.muted, borderTop: `1px solid ${th.fg}14` }}>
             <span style={{ fontFamily: head, letterSpacing: "0.2em" }}>{th.brand}</span>
@@ -155,8 +157,8 @@ export function DesktopScreen({ project, view = "home" }: ScreenProps) {
         <div className="grid grid-cols-3" style={{ height: "33cqw", gap: "1.6cqw", padding: "0 4cqw" }}>
           {[
             { which: "second" as const, pos: "50% 50%" },
-            { which: "hero" as const, pos: "20% 40%" },
-            { which: "second" as const, pos: "85% 70%" },
+            { which: "third" as const, pos: "50% 45%" },
+            { which: "fourth" as const, pos: "50% 50%" },
           ].map((c, i) => (
             <div key={i} className="flex flex-col" style={{ gap: "1cqw" }}>
               <Shot project={project} which={c.which} position={c.pos} className="flex-1" />
@@ -233,7 +235,7 @@ export function MobileScreen({ project, view = "home" }: ScreenProps) {
           {top}
           <div style={{ padding: "2cqw 6cqw 0" }}>
             <div className="relative" style={{ height: "110cqw" }}>
-              <Shot project={project} which="second" className="absolute inset-0" />
+              <Shot project={project} which="third" className="absolute inset-0" />
             </div>
             <div className="flex justify-center" style={{ gap: "2cqw", marginTop: "4cqw" }}>
               {[0, 1, 2].map((i) => (
@@ -278,8 +280,8 @@ export function MobileScreen({ project, view = "home" }: ScreenProps) {
         </div>
         <div className="grid grid-cols-2" style={{ gap: "3cqw", padding: "10cqw 6cqw 0" }}>
           {[
-            { which: "second" as const, pos: "50% 50%" },
-            { which: "hero" as const, pos: "25% 40%" },
+            { which: "fourth" as const, pos: "50% 50%" },
+            { which: "second" as const, pos: "50% 40%" },
           ].map((c, i) => (
             <div key={i}>
               <div className="relative" style={{ height: "52cqw" }}>

@@ -103,7 +103,7 @@ opens the same page in the other language. Unknown URLs return a 404 (localized 
 | `site.socials` | Empty by default. Add `{ label, href }` entries only for real profiles. They then appear in the footer and in the structured data (`sameAs`). |
 | `SERVICE_SLUGS` | URL slugs of the service pages. |
 | `PROJECTS` | The four concept projects and their mockup themes. |
-| `photos` | Unsplash photo IDs. Credits appear in the footer. |
+| `photos` | Locally stored photography (`src/assets/images/*`, statically imported). Each photo is used in one place only. |
 
 Copy for all three languages lives in `src/i18n/en.ts`, `uk.ts` and `de.ts`. This includes the SEO titles and descriptions
 (`seo`, `servicePages.items.*.metaTitle/metaDescription`) and image alt text (`media.alts`). The English
@@ -111,9 +111,9 @@ file defines the structure, so TypeScript fails the build if a key is missing in
 
 ## Performance notes
 
-- Images are served by Unsplash's CDN in AVIF/WebP at the exact width each layout needs
-  (`next/image` + responsive `sizes`). They are lazy-loaded below the fold, and the main image on service pages is prioritised.
-  The browser preconnects to the image CDN early.
+- All photography lives in `src/assets/images/` (hero, services, spaces, studio, work) and is optimised by
+  `next/image` into AVIF/WebP at the exact width each layout needs, with blur placeholders. Images are lazy-loaded
+  below the fold; the hero and the main image on service pages are prioritised.
 - Fonts are self-hosted by `next/font` with `display: swap` and fallback metrics, which avoids layout shift.
 - The hero shader pauses when off-screen or in a background tab, and renders at reduced resolution on touch devices.
 - The cinematic intro plays **once per browser session**. Repeat visits and deep links (e.g. `/en#contact`)

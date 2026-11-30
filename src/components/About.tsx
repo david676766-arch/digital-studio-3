@@ -6,7 +6,7 @@ import { Photo, Reveal, RevealMask, SectionHeading } from "./ui";
 export default function About() {
   const { t } = useLanguage();
   return (
-    <section id="about" aria-labelledby="about-title" className="section-divider relative overflow-hidden bg-onyx py-[clamp(6rem,13vw,10rem)]">
+    <section id="about" aria-labelledby="about-title" className="section-divider relative overflow-hidden bg-[linear-gradient(180deg,var(--color-navy)_0%,var(--color-navy-deep)_45%,var(--color-obsidian)_100%)] py-[clamp(6rem,13vw,10rem)]">
       <div aria-hidden className="pointer-events-none absolute -right-40 top-20 h-[36rem] w-[36rem] rounded-full bg-gold/[0.06] blur-[120px]" />
       <div className="container-luxe grid gap-14 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
@@ -28,7 +28,7 @@ export default function About() {
       <div className="container-luxe mt-[clamp(4rem,8vw,7rem)]">
       <ul className="grid gap-px bg-ivory/10 md:grid-cols-2">
         {t.about.pillars.map((p, i) => (
-          <Reveal as="li" key={p.title} delay={(i % 2) * 0.1} className="group relative overflow-hidden bg-onyx p-8 md:p-12">
+          <Reveal as="li" key={p.title} delay={(i % 2) * 0.1} className="group relative overflow-hidden bg-navy-deep/90 p-8 md:p-12">
             <span
               aria-hidden
               className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-gold via-gold-light to-transparent transition-transform duration-700 group-hover:scale-x-100"

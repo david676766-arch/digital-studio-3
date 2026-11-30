@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { LOCALES, useLanguage, getDictionary } from "@/i18n/LanguageProvider";
-import { unsplashLoader, unsplashSrc } from "@/lib/images";
+import { photoSrc } from "@/lib/images";
 import type { PhotoKey } from "@/config/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -123,19 +123,22 @@ export function SectionHeading({
   );
 }
 
-/** Next/Image wrapper for Unsplash photography with a graceful fallback panel. */
+/** Next/Image wrapper for the locally stored photography, with a blur placeholder and a graceful fallback panel. */
 export function Photo({
   photo,
   alt,
   sizes,
   className = "",
   priority = false,
+  position,
 }: {
   photo: PhotoKey;
   alt: string;
   sizes: string;
   className?: string;
   priority?: boolean;
+  /** CSS object-position, e.g. "50% 60%" */
+  position?: string;
 }) {
   const { t } = useLanguage();
   const [failed, setFailed] = useState(false);
@@ -154,14 +157,16 @@ export function Photo({
 
   return (
     <Image
-      src={unsplashSrc(photo)}
-      loader={unsplashLoader}
+      src={photoSrc(photo)}
+      placeholder="blur"
+      quality={82}
       alt={alt}
       fill
       sizes={sizes}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       className={`object-cover ${className}`}
+      style={position ? { objectPosition: position } : undefined}
       onError={() => setFailed(true)}
     />
   );

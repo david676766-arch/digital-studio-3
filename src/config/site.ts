@@ -1,3 +1,32 @@
+import type { StaticImageData } from "next/image";
+import heroResidenceDusk from "@/assets/images/hero/residence-dusk.jpg";
+import serviceWebImg from "@/assets/images/services/web-design-studio.jpg";
+import serviceVideoImg from "@/assets/images/services/video-production.jpg";
+import serviceAdsImg from "@/assets/images/services/digital-advertising.jpg";
+import serviceBrandImg from "@/assets/images/services/brand-identity.jpg";
+import spaceFacadeImg from "@/assets/images/spaces/architecture-night.jpg";
+import spaceLivingImg from "@/assets/images/spaces/residence-living.jpg";
+import spacePoolImg from "@/assets/images/spaces/resort-pool-night.jpg";
+import spaceSuiteImg from "@/assets/images/spaces/suite-bedroom.jpg";
+import spaceArchesImg from "@/assets/images/spaces/gallery-arches.jpg";
+import studioLoftImg from "@/assets/images/studio/loft-studio.jpg";
+import aurelRingImg from "@/assets/images/work/maison-aurel-ring.jpg";
+import aurelEarringImg from "@/assets/images/work/maison-aurel-earring.jpg";
+import aurelBraceletImg from "@/assets/images/work/maison-aurel-bracelet.jpg";
+import aurelChainImg from "@/assets/images/work/maison-aurel-chain.jpg";
+import nocturneFlaconImg from "@/assets/images/work/nocturne-flacon.jpg";
+import nocturneCityImg from "@/assets/images/work/nocturne-city.jpg";
+import nocturneCollectionImg from "@/assets/images/work/nocturne-collection.jpg";
+import nocturneElixirImg from "@/assets/images/work/nocturne-elixir.jpg";
+import nordFacadeImg from "@/assets/images/work/atelier-nord-facade.jpg";
+import nordDrawingImg from "@/assets/images/work/atelier-nord-drawing.jpg";
+import nordCurveImg from "@/assets/images/work/atelier-nord-curve.jpg";
+import nordVolumeImg from "@/assets/images/work/atelier-nord-volume.jpg";
+import lumenProjectorImg from "@/assets/images/work/lumen-films-projector.jpg";
+import lumenTimelineImg from "@/assets/images/work/lumen-films-timeline.jpg";
+import lumenTheatreImg from "@/assets/images/work/lumen-films-theatre.jpg";
+import lumenScreeningImg from "@/assets/images/work/lumen-films-screening.jpg";
+
 /**
  * Central site configuration — contacts, services, photography and concept projects.
  * Every component reads from this file.
@@ -21,28 +50,53 @@ export const site = {
 /** Fallback hero video (used only when WebGL is unavailable). */
 export const heroVideo = {
   sources: [{ src: "/videos/hero.mp4", type: "video/mp4" }],
-  poster: "/videos/hero-poster.jpg",
 };
 
-export type Photo = { id: string; author: string; page: string };
-const unsplash = (id: string, author: string, page: string): Photo => ({ id, author, page });
 
-/** All photography is from Unsplash, free to use under the Unsplash License. */
+/** A locally stored photograph (src/assets/images) with its Unsplash source id for reference. */
+export type Photo = { img: StaticImageData; unsplashId: string };
+const local = (img: StaticImageData, unsplashId: string): Photo => ({ img, unsplashId });
+
+/**
+ * All photography is stored locally in src/assets/images (originally from Unsplash, free to use
+ * under the Unsplash License). Every key is used in exactly one place on the site — never reuse a photo.
+ */
 export const photos = {
-  serviceWeb: unsplash("1498050108023-c5249f4df085", "Christopher Gower", "https://unsplash.com/photos/m_HRfLhgABo"),
-  serviceVideo: unsplash("1650654291685-d4e8f17e36a3", "dlxmedia.hu", "https://unsplash.com/photos/2qu4YY3p-V4"),
-  serviceAds: unsplash("1485848225137-7a97afbde637", "Brandon Holmes", "https://unsplash.com/photos/A5nduvsqHLg"),
-  serviceBrand: unsplash("1559028009-e2f915dc68ae", "Eftakher Alam", "https://unsplash.com/photos/IySy-pWyt8Y"),
-  heroFallback: unsplash("1498721425774-488298864da7", "CHUTTERSNAP", "https://unsplash.com/photos/8nMjIn195p0"),
-  about: unsplash("1780639680456-8c92beca7056", "HYEWON HWANG", "https://unsplash.com/photos/HrKQUwCV_go"),
-  ring: unsplash("1714188662137-813203f9d8c5", "Karl Moore", "https://unsplash.com/photos/NYDTA45Djw4"),
-  goldLeaf: unsplash("1760784213096-4545961ba4a8", "Colin Watts", "https://unsplash.com/photos/2IuvCGmfQyM"),
-  perfume: unsplash("1760920250029-36af9369a0bb", "Kier in Sight Archives", "https://unsplash.com/photos/j1vg92xdoX4"),
-  nightCity: unsplash("1643044058777-23e555c1236f", "Caught In Joy", "https://unsplash.com/photos/dbRWBcACjCY"),
-  studioDesk: unsplash("1676208972443-f6ac603af62c", "Georgia de Lotz", "https://unsplash.com/photos/Q5UJf5ZPXfQ"),
-  lessIsMore: unsplash("1563691067913-71b101e003d0", "Prateek Katyal", "https://unsplash.com/photos/MGRv3qZfyTs"),
-  cameraStudio: unsplash("1760768550727-00f5e02feb72", "Brandi Alexandra", "https://unsplash.com/photos/Afmj6XG2yVg"),
-  filmmaker: unsplash("1758390851386-79c99432120e", "Oleg Brovchenko", "https://unsplash.com/photos/5rC0gmRR7G0"),
+  // Hero
+  heroArchitecture: local(heroResidenceDusk, "1600566753376-12c8ab7fb75b"),
+  // Services
+  serviceWeb: local(serviceWebImg, "1467232004584-a241de8bcf5d"),
+  serviceVideo: local(serviceVideoImg, "1601506521793-dc748fc80b67"),
+  serviceAds: local(serviceAdsImg, "1551288049-bebda4e38f71"),
+  serviceBrand: local(serviceBrandImg, "1611532736597-de2d4265fba3"),
+  // Spaces
+  spaceFacade: local(spaceFacadeImg, "1600585154526-990dced4db0d"),
+  spaceLiving: local(spaceLivingImg, "1564078516393-cf04bd966897"),
+  spacePool: local(spacePoolImg, "1571896349842-33c89424de2d"),
+  spaceSuite: local(spaceSuiteImg, "1616594039964-ae9021a400a0"),
+  spaceArches: local(spaceArchesImg, "1524230572899-a752b3835840"),
+  // About
+  about: local(studioLoftImg, "1497366811353-6870744d04b2"),
+  // Portfolio — Maison Aurel
+  aurelRing: local(aurelRingImg, "1605100804763-247f67b3557e"),
+  aurelEarring: local(aurelEarringImg, "1617038220319-276d3cfab638"),
+  aurelBracelet: local(aurelBraceletImg, "1573408301185-9146fe634ad0"),
+  aurelChain: local(aurelChainImg, "1599643478518-a784e5dc4c8f"),
+  // Portfolio — Nocturne
+  nocturneFlacon: local(nocturneFlaconImg, "1588405748880-12d1d2a59f75"),
+  nocturneCity: local(nocturneCityImg, "1519501025264-65ba15a82390"),
+  nocturneCollection: local(nocturneCollectionImg, "1615634260167-c8cdede054de"),
+  nocturneElixir: local(nocturneElixirImg, "1579165466741-7f35e4755660"),
+  // Portfolio — Atelier Nord
+  nordFacade: local(nordFacadeImg, "1487958449943-2429e8be8625"),
+  nordDrawing: local(nordDrawingImg, "1503387762-592deb58ef4e"),
+  nordCurve: local(nordCurveImg, "1493397212122-2b85dda8106b"),
+  nordVolume: local(nordVolumeImg, "1479839672679-a46483c0e7c8"),
+  // Portfolio — Lumen Films
+  lumenProjector: local(lumenProjectorImg, "1478720568477-152d9b164e26"),
+  lumenTimeline: local(lumenTimelineImg, "1574717024653-61fd2cf4d44d"),
+  lumenTheatre: local(lumenTheatreImg, "1489599849927-2ee91cede3ba"),
+  lumenScreening: local(lumenScreeningImg, "1524712245354-2c4e5e7121c0"),
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
@@ -92,6 +146,8 @@ export type ConceptProject = {
   services: ServiceId[];
   hero: PhotoKey;
   second: PhotoKey;
+  third: PhotoKey;
+  fourth: PhotoKey;
   theme: ConceptTheme;
   palette: { name: string; hex: string }[];
   fonts: [string, string];
@@ -103,8 +159,10 @@ export const PROJECTS: ConceptProject[] = [
     slug: "maison-aurel",
     service: "web",
     services: ["web", "brand"],
-    hero: "ring",
-    second: "goldLeaf",
+    hero: "aurelRing",
+    second: "aurelEarring",
+    third: "aurelBracelet",
+    fourth: "aurelChain",
     theme: {
       bg: "#f3efe7",
       surface: "#e8e1d4",
@@ -129,8 +187,10 @@ export const PROJECTS: ConceptProject[] = [
     slug: "nocturne",
     service: "ads",
     services: ["ads", "video", "web"],
-    hero: "perfume",
-    second: "nightCity",
+    hero: "nocturneFlacon",
+    second: "nocturneCity",
+    third: "nocturneCollection",
+    fourth: "nocturneElixir",
     theme: {
       bg: "#0b0a10",
       surface: "#17141f",
@@ -155,8 +215,10 @@ export const PROJECTS: ConceptProject[] = [
     slug: "atelier-nord",
     service: "brand",
     services: ["brand", "web"],
-    hero: "about",
-    second: "studioDesk",
+    hero: "nordFacade",
+    second: "nordDrawing",
+    third: "nordCurve",
+    fourth: "nordVolume",
     theme: {
       bg: "#eceae5",
       surface: "#dcd9d1",
@@ -181,8 +243,10 @@ export const PROJECTS: ConceptProject[] = [
     slug: "lumen-films",
     service: "video",
     services: ["video", "web"],
-    hero: "filmmaker",
-    second: "cameraStudio",
+    hero: "lumenProjector",
+    second: "lumenTimeline",
+    third: "lumenTheatre",
+    fourth: "lumenScreening",
     theme: {
       bg: "#0d0c0b",
       surface: "#1a1816",
